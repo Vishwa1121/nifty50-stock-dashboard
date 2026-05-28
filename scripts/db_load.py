@@ -47,7 +47,10 @@ class YearlyMetrics(Base):
 class DatabaseManager:
     def __init__(self, db_url=None):
         if db_url is None:
-            db_url = "postgresql://username:password@localhost:5432/your_database"
+            db_url = os.environ.get(
+                "DATABASE_URL",
+                "postgresql://postgres:password@localhost:5432/nifty50"
+            )
         
         self.db_url = db_url
         self.engine = create_engine(db_url, echo=False)
@@ -187,8 +190,8 @@ class DatabaseManager:
             raise
 
 def main():
-    # Update these credentials with your actual PostgreSQL details
-    db_url = "postgresql://postgres:1998@localhost:5432/postgres"
+    # Set DATABASE_URL environment variable or update below
+    db_url = os.environ.get("DATABASE_URL", "postgresql://postgres:password@localhost:5432/nifty50")
     db_manager = DatabaseManager(db_url)
     
     stock_data_path = r"nifty50_cleaned.csv"

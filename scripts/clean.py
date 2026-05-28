@@ -38,11 +38,16 @@ class NiftyDataCleaner:
         df = df[df[['open', 'high', 'low', 'close']].min(axis=1) > 0]
         df = df[df['volume'] > 0]
         
+        # Filter outliers per ticker to avoid dropping high-priced stocks
+        keep_mask = pd.Series(True, index=df.index)
         for col in numeric_cols:
             if col in df.columns:
-                z_scores = np.abs((df[col] - df[col].mean()) / df[col].std())
-                df = df[z_scores < 3]
-        
+                per_ticker_z = df.groupby('ticker')[col].transform(
+                    lambda x: np.abs((x - x.mean()) / x.std())
+                )
+                keep_mask &= per_ticker_z < 3
+        df = df[keep_mask]
+
         print(f"Cleaned data: {len(df)} records")
         return df
     
@@ -138,7 +143,7 @@ class NiftyDataCleaner:
         
         self.save_cleaned_data(cleaned_df)
         
-        yearly_path = os.path.join(self.data_dir, "nifty50_yearly_metrics.csv")
+        yearly_path = r"nifty50_yearly_metrics.csv"
         yearly_metrics.to_csv(yearly_path, index=False)
         print(f"Saved yearly metrics to {yearly_path}")
         

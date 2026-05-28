@@ -1,0 +1,13 @@
+{
+  "total_stocks": 50,
+  "green_stocks": "46",
+  "red_stocks": "4",
+  "green_percentage": 92.0,
+  "red_percentage": 8.0,
+  "avg_price": 2450.7423397528028,
+  "avg_volume": 6420297.123239436,
+  "date_range": [
+    "2023-10-03 05:30:00",
+    "2024-11-22 05:30:00"
+  ]
+}
